@@ -1,10 +1,14 @@
+<<<<<<< HEAD
+=======
 // SPDX-FileCopyrightText: 2025 SAP SE or an SAP affiliate company and IronCore contributors
 // SPDX-License-Identifier: Apache-2.0
 
+>>>>>>> tmp-original-16-06-26-00-50
 package v1alpha1
 
 import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime"
 )
 
 // BMCSettingsSetSpec defines the desired state of BMCSettingsSet.
@@ -65,5 +69,8 @@ type BMCSettingsSetList struct {
 }
 
 func init() {
-	SchemeBuilder.Register(&BMCSettingsSet{}, &BMCSettingsSetList{})
+	SchemeBuilder.Register(func(s *runtime.Scheme) error {
+		s.AddKnownTypes(SchemeGroupVersion, &BMCSettingsSet{}, &BMCSettingsSetList{})
+		return nil
+	})
 }
