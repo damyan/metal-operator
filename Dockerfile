@@ -1,5 +1,9 @@
 # Build the manager binary
+<<<<<<< HEAD
+FROM golang:1.26 AS builder
+=======
 FROM --platform=$BUILDPLATFORM golang:1.26.5 AS builder
+>>>>>>> tmp-original-21-07-26-00-28
 ARG TARGETOS
 ARG TARGETARCH
 
